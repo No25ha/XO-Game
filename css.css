@@ -1,0 +1,99 @@
+.game {
+    width: 80%;
+    text-align: center;
+    margin: 10px auto;   
+    display: flex;
+    flex-direction: column;
+    align-items: center; 
+    font-family: 'Arial', sans-serif;
+    transition: all 0.3s ease;
+}
+
+.title {
+    background: linear-gradient(45deg, #ff416c, #2575fc);
+    padding: 15px 0;    
+    width: 60%;
+    font-size: 40px;
+    color: white;
+    border-radius: 10px;
+    box-shadow: 0 4px 15px rgba(0,0,0,0.3);
+    animation: titleAnimation 2s infinite alternate;
+}
+
+@keyframes titleAnimation {
+    0% { transform: scale(1); }
+    100% { transform: scale(1.05); }
+}
+
+span {
+    padding-right: 5px;
+    color: #fff;
+}
+
+.square {
+    background: linear-gradient(135deg, #ff416c, #ff4b2b);
+    width: 200px;      
+    height: 200px;
+    font-size: 150px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    color: white;
+    cursor: pointer;    
+    border-radius: 20px;
+    transition: all 0.3s ease;
+    box-shadow: 0 4px 15px rgba(0,0,0,0.2);
+}
+
+.square:hover {
+    transform: scale(1.1) rotate(5deg);
+    background: linear-gradient(135deg, #269ebf, #0072ff);
+    box-shadow: 0 8px 20px rgba(0,0,0,0.4);
+}
+
+.allsquare {
+    display: grid;
+    grid-template-columns: repeat(3, 200px); 
+    grid-template-rows: repeat(3, 200px);   
+    gap: 20px;
+    justify-content: center; 
+    align-content: center;
+    margin-top: 20px;
+}
+
+.title.winner {
+    animation: winnerAnimation 1s infinite alternate;
+}
+@keyframes winnerAnimation {
+    0% { transform: scale(1); color: #fff; text-shadow: 0 0 10px #fff; }
+    25% { transform: scale(1.1); color: #ff0; text-shadow: 0 0 20px #ff0; }
+    50% { transform: scale(1.2); color: #f00; text-shadow: 0 0 30px #f00; }
+    75% { transform: scale(1.1); color: #0f0; text-shadow: 0 0 20px #0f0; }
+    100% { transform: scale(1); color: #fff; text-shadow: 0 0 10px #fff; }
+}
+.square.winner {
+    animation: squareWinner 1s infinite alternate;
+}
+@keyframes squareWinner {
+    0% { transform: scale(1); box-shadow: 0 0 10px #0f0; }
+    50% { transform: scale(1.1); box-shadow: 0 0 20px #0f0; }
+    100% { transform: scale(1); box-shadow: 0 0 10px #0f0; }
+}
+.confetti {
+    position: fixed;
+    width: 10px;
+    height: 10px;
+    background-color: red; 
+    top: 0;
+    left: 50%;
+    opacity: 0.7;
+    pointer-events: none;
+    animation: fall 3s linear forwards;
+    border-radius: 50%;
+}
+
+@keyframes fall {
+    0% { transform: translateY(0) rotate(0deg); }
+    100% { transform: translateY(100vh) rotate(360deg); }
+}
+
